@@ -1,3 +1,5 @@
+import os
+import dj_database_url
 """
 Django settings for combination project.
 
@@ -25,7 +27,7 @@ SECRET_KEY = 'django-insecure-)jr%gz&szcce3kzv*^2@9wnmwvu(#n^4o-)(xykqq8m8wzvz3n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -81,64 +83,18 @@ WSGI_APPLICATION = 'combination.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'combination_db',        # Jo database aapne Step 1 mein banaya
-        'USER': 'root',                  # Aapka MySQL username (default root hota hai)
-        'PASSWORD': '1234',     # Apna MySQL password yahan dalein
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-    }
-}
-
-
-# Password validation
-# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
-
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
-
-
-# Internationalization
-# https://docs.djangoproject.com/en/6.1/topics/i18n/
-
-LANGUAGE_CODE = 'en-us'
-
-TIME_ZONE = 'UTC'
-
-USE_I18N = True
-
-USE_TZ = True
-
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
-
-STATIC_URL = 'static/'
-
-
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+# DATABASES = {
+    'default': dj_database_url.config(
+        default='mysql://root:1234@127.0.0.1:3306/combination_db',
+        conn_max_age=600
+    )
 }
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
    "http://127.0.0.1:5173",
 ]
+CORS_ALLOW_ALL_ORIGINS = True
+
+
+CORS_ALLOW_ALL_ORIGINS = True
+
