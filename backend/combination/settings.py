@@ -85,12 +85,17 @@ WSGI_APPLICATION = 'combination.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-# DATABASES = {
-    'default': dj_database_url.config(
-        default='mysql://root:1234@127.0.0.1:3306/combination_db',
-        conn_max_age=600
-    )
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'combination_db',        # Jo database aapne Step 1 mein banaya
+        'USER': 'root',                  # Aapka MySQL username (default root hota hai)
+        'PASSWORD': '1234',     # Apna MySQL password yahan dalein
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+    }
 }
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
    "http://127.0.0.1:5173",
